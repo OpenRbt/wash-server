@@ -12,7 +12,7 @@ volumes:
 
 services:
   hal:
-    image: r.open-rbt.com/lcw-hal:v0.0.28
+    image: r.open-rbt.com/lcw-hal:v0.0.30
     container_name: hal
     ports:
       - "8099:8099"
@@ -42,7 +42,7 @@ services:
         compress: "true"
  
   storage:
-    image: r.open-rbt.com/lcw-storage:v0.0.68
+    image: r.open-rbt.com/lcw-storage:v0.0.70
     container_name: storage
     ports:
       - "8020:8020"
@@ -236,7 +236,7 @@ services:
 #        compress: "true"
 
   mobile-wash-control-web:
-    image: r.open-rbt.com/mobile-wash-control-web:v0.0.20
+    image: r.open-rbt.com/mobile-wash-control-web:v0.0.21
     container_name: wash-control
     restart: always
     networks:
