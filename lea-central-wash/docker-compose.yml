@@ -12,7 +12,7 @@ volumes:
 
 services:
   hal:
-    image: r.open-rbt.com/lcw-hal:v0.0.30
+    image: cr.openrbt.com/openrbt/lcw-hal:v1.0.0
     container_name: hal
     ports:
       - "8099:8099"
@@ -42,7 +42,7 @@ services:
         compress: "true"
  
   storage:
-    image: r.open-rbt.com/lcw-storage:v0.0.70
+    image: cr.openrbt.com/openrbt/lcw-storage:v1.0.0
     container_name: storage
     ports:
       - "8020:8020"
@@ -98,7 +98,7 @@ services:
         compress: "true"
 
   online-kasse:
-    image: r.open-rbt.com/lcw-kasse:v0.0.8
+    image: cr.openrbt.com/openrbt/lcw-kasse:v1.0.0
     container_name: kasse
     ports:
       - "8443:8443"
@@ -126,7 +126,7 @@ services:
         compress: "true"
  
   postgres:
-    image: r.open-rbt.com/postgres:13
+    image: cr.openrbt.com/postgres/postgres:13
     container_name: lcw-pg
     restart: always
     volumes:
@@ -150,28 +150,9 @@ services:
         max-size: "10m"
         max-file: "3"
         compress: "true"
-  
-#  prometheus:
-#    image: r.open-rbt.com/prometheus:v2.45.6
-#    container_name: prometheus
-#    restart: always
-#    networks:
-#      washnet:
-#        ipv4_address: 10.5.0.21
-#    volumes:
-#      - ./prometheus.yml:/etc/prometheus/prometheus.yml
-#      - prometheus_data:/prometheus
-#    ports:
-#      - "9090:9090" 
-#    logging:
-#      driver: "json-file"
-#      options:
-#        max-size: "10m"
-#        max-file: "2"
-#        compress: "true"
 
   updater:
-    image: r.open-rbt.com/updater:0.0.5
+    image: cr.openrbt.com/openrbt/lcw-updater:v1.0.0
     container_name: updater
     restart: always
     environment:
@@ -194,7 +175,7 @@ services:
         compress: "true"
   
   updater-helper:
-    image: r.open-rbt.com/updater-helper:v0.0.1
+    image: cr.openrbt.com/openrbt/lcw-updater-helper:v1.0.0
     container_name: updater-helper
     pid: host
     privileged: true
@@ -209,34 +190,8 @@ services:
         max-file: "2"
         compress: "true"
 
-#  grafana:
-#    image: grafana/grafana:11.6.0
-#    container_name: grafana
-#    restart: always
-#    networks:
-#      washnet:
-#        ipv4_address: 10.5.0.24
-#    ports:
-#      - "3000:3000"
-#    environment:
-#      GF_AUTH_ANONYMOUS_ENABLED: "true"
-#      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
-#      GF_AUTH_DISABLE_LOGIN_FORM: "true"
-#    volumes:
-#      - grafana_data:/var/lib/grafana
-#      - ./grafana/provisioning:/etc/grafana/provisioning
-#      - ./grafana/dashboards:/var/lib/grafana/dashboards
-#    depends_on:
-#      - prometheus
-#    logging:
-#      driver: "json-file"
-#      options:
-#        max-size: "10m"
-#        max-file: "3"
-#        compress: "true"
-
   mobile-wash-control-web:
-    image: r.open-rbt.com/mobile-wash-control-web:v0.0.21
+    image: cr.openrbt.com/openrbt/wash-control-app:v1.0.0
     container_name: wash-control
     restart: always
     networks:
@@ -252,7 +207,7 @@ services:
         compress: "true"
 
   minio:
-    image: r.open-rbt.com/minio:latest
+    image: cr.openrbt.com/minio/minio:RELEASE.2025-04-22T22-12-26Z
     container_name: minio
     command: server /data --console-address ":9001"
     restart: always
